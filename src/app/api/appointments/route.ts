@@ -112,8 +112,14 @@ export async function POST(req: NextRequest) {
         { status: 409 }
       );
     }
+    console.error("POST /api/appointments error:", err);
     return NextResponse.json(
-      { error: "Unable to save appointment. Please try again." },
+      {
+        error:
+          err instanceof Error
+            ? `Unable to save appointment: ${err.message}`
+            : "Unable to save appointment. Please try again.",
+      },
       { status: 500 }
     );
   }
